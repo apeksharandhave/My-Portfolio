@@ -118,26 +118,45 @@ topBtn.addEventListener("click", () => {
     });
 
 });
-// ===============================
-// Typing Effect
-// ===============================
+const words = [
+    "Computer Engineering Student",
+    "Frontend Developer",
+    "Java Programmer",
+    "Python Programmer"
+];
 
-const text = "Computer Engineering Student";
 const typing = document.getElementById("typing");
 
-let i = 0;
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
 
-function typeWriter() {
+function typeEffect() {
 
-    if (typing && i < text.length) {
+    const currentWord = words[wordIndex];
 
-        typing.innerHTML += text.charAt(i);
-        i++;
+    if (!isDeleting) {
+        typing.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
 
-        setTimeout(typeWriter, 200);
+        if (charIndex === currentWord.length) {
+            isDeleting = true;
+            setTimeout(typeEffect, 1500);
+            return;
+        }
 
+    } else {
+
+        typing.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
     }
 
+    setTimeout(typeEffect, isDeleting ? 120 : 250);
 }
 
-window.addEventListener("load", typeWriter);
+window.addEventListener("load", typeEffect);
